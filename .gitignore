@@ -1,0 +1,16 @@
+# System Files
+.DS_Store
+Thumbs.db
+*.local
+.env
+.env.*.local
+
+# IDE / Editor
+.vscode/
+.idea/
+.gemini/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pôle Nord — Admin</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="login-screen active" id="login-screen">
+    <div class="login-card">
+      <h2>Connexion Admin</h2>
+      <p>Connecte-toi avec ton numéro WhatsApp <strong>0779098808</strong> et ton mot de passe.</p>
+      <input id="admin-login-input" type="text" placeholder="0779098808" autocomplete="username" inputmode="tel" />
+      <input id="admin-password-input" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+      <button class="btn btn-primary" id="admin-login-btn" type="button">Se connecter</button>
+      <div class="alert" id="admin-login-error">Identifiants invalides. Vérifiez et réessayez.</div>
+      <div class="auth-note">Accès strictement réservé à l'organisateur</div>
+    </div>
+  </div>
+  <div id="main-layout" class="hidden">
+
+<nav class="nav">
+  <div class="nav-brand">PÔLE <span>NORD</span> <span style="font-size:13px;color:var(--muted)">ADMIN</span></div>
+  <button class="tab active" onclick="showTab('dashboard',this)">📊 Dashboard</button>
+  <button class="tab" onclick="showTab('validations',this)">🔔 Validations <span id="nav-pending-count" class="pending-pill" style="display:none">0</span></button>
+  <button class="tab" onclick="showTab('tickets',this)">🎫 Billets</button>
+  <button class="tab" onclick="showTab('scanner',this)">📱 Scanner</button>
+  <button class="tab" onclick="showTab('qrcodes',this)">⬛ QR Codes</button>
+  <div class="nav-right">
+    <span class="badge badge-green" id="nav-scanned">0 scannés</span>
+    <span class="badge badge-sand" id="nav-issued">0 émis</span>
+    <span class="badge badge-red" id="nav-remain">200 restants</span>
+    <button class="btn btn-ghost" id="sign-out-btn" style="display:none;">Déconnexion</button>
+  </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="dash-header">
+    <h2>🌴 Fête Pôle Nord Acte 2 — Jacqueville</h2>
+    <p>Ticket unique 5 000 FCFA · Transport aller-retour + Plage · 200 billets numérotés</p>
+    <div class="admin-note">Système de billetterie sécurisé - Production</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="lbl">Total</div><div class="val v-total">200</div><div class="sub">capacité max</div></div>
+    <div class="stat-card"><div class="lbl">Émis</div><div class="val v-issued" id="st-issued">0</div><div class="sub">distribués</div></div>
+    <div class="stat-card"><div class="lbl">Restants</div><div class="val v-remain" id="st-remain">200</div><div class="sub">disponibles</div></div>
+    <div class="stat-card"><div class="lbl">Scannés</div><div class="val v-scanned" id="st-scanned">0</div><div class="sub">entrée validée</div></div>
+    <div class="stat-card"><div class="lbl">Recettes</div><div class="val v-money" id="st-money">0</div><div class="sub">FCFA encaissés</div></div>
+  </div>
+  <div class="progress-section">
+    <div class="section-h">Progression</div>
+    <div class="prog-row"><div class="prog-label">Émis / Total</div><div class="prog-bar-bg"><div class="prog-bar-fill fill-sand" id="pb-i" style="width:0%"></div></div><div class="prog-val v-issued" id="pv-i">0%</div></div>
+    <div class="prog-row"><div class="prog-label">Restants</div><div class="prog-bar-bg"><div class="prog-bar-fill fill-green" id="pb-r" style="width:100%"></div></div><div class="prog-val v-remain" id="pv-r">100%</div></div>
+    <div class="prog-row"><div class="prog-label">Scannés / Émis</div><div class="prog-bar-bg"><div class="prog-bar-fill fill-ocean" id="pb-s" style="width:0%"></div></div><div class="prog-val v-scanned" id="pv-s">0%</div></div>
+  </div>
+  <div class="activity-wrap">
+    <div class="section-h">Activité récente</div>
+    <div class="activity-list" id="activity-list"><div class="no-act">Aucune activité pour l'instant</div></div>
+  </div>
+</div>
+
+<!-- VALIDATIONS -->
+<div class="page" id="page-validations">
+  <div class="dash-header">
+    <h2>🔔 Demandes en attente de validation</h2>
+    <p>Vérifie le dépôt sur ton compte avant de valider. Le ticket QR n'est généré qu'après validation.</p>
+  </div>
+  <div id="validations-list"><div class="no-act">Aucune demande pour l'instant</div></div>
+</div>
+
+<!-- TICKETS -->
+<div class="page" id="page-tickets">
+  <div class="toolbar">
+    <input type="text" id="search-input" placeholder="🔍 Rechercher par numéro…" oninput="cp=1;renderTable()">
+    <select id="filter-status" onchange="cp=1;renderTable()">
+      <option value="all">Tous les statuts</option>
+      <option value="pending">En attente</option>
+      <option value="issued">Émis</option>
+      <option value="scanned">Scanné</option>
+    </select>
+    <button class="btn btn-success" onclick="issueNext()">+ Émettre suivant</button>
+    <button class="btn btn-primary" onclick="issueAll()">Émettre tous</button>
+    <button class="btn btn-red" onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>N° Billet</th><th>Statut</th><th>Émis le</th><th>Scanné le</th><th>Actions</th></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px;">
+    <div class="pg-info" id="pg-info"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- SCANNER -->
+<div class="page" id="page-scanner">
+  <div class="scan-screen">
+    <h3>📱 Scanner un billet</h3>
+    <div class="scan-mode-tabs" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="scan-mode-camera-btn" onclick="setScanMode('camera')">📷 Caméra</button>
+      <button class="btn btn-ghost" id="scan-mode-manual-btn" onclick="setScanMode('manual')">⌨️ Saisie manuelle</button>
+    </div>
+
+    <div id="scan-camera-block">
+      <p>Scanne le QR Code directement, ou saisis le n° de billet ci-dessous pour le cibler spécifiquement.</p>
+      <div class="scan-input-row" style="margin-bottom:10px">
+        <input class="scan-input" type="text" id="cam-expected-code" placeholder="N° billet attendu (Optionnel)" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div id="qr-reader" style="width:100%;max-width:420px;margin:0 auto;border-radius:12px;overflow:hidden;background:#000;"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn btn-success" id="cam-start-btn" onclick="startCameraScan()">▶️ Démarrer la caméra</button>
+        <button class="btn btn-ghost" id="cam-stop-btn" onclick="stopCameraScan()" style="display:none">⏹️ Arrêter</button>
+        <button class="btn btn-ghost" id="cam-switch-btn" onclick="switchCamera()" style="display:none">🔄 Changer caméra</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Autorise l'accès à la caméra quand le navigateur le demande.</div>
+    </div>
+
+    <div id="scan-manual-block" style="display:none">
+      <p>Entre le code billet lu sur le QR code pour valider l'entrée d'un participant.</p>
+      <div class="scan-input-row">
+        <input class="scan-input" type="text" id="scan-code-input" placeholder="Ex: PNACT2-0042" oninput="this.value=this.value.toUpperCase()">
+        <button class="btn btn-primary" onclick="doScan()">Valider</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">ou appuie sur Entrée après avoir scanné</div>
+    </div>
+
+    <div class="scan-result" id="scan-result">
+      <div class="scan-result-icon" id="scan-icon">✅</div>
+      <div class="scan-result-title" id="scan-title">ENTRÉE VALIDÉE</div>
+      <div class="scan-result-sub" id="scan-sub">Billet PNACT2-0001</div>
+    </div>
+  </div>
+</div>
+
+<!-- QR CODES -->
+<div class="page" id="page-qrcodes">
+  <div class="qr-controls">
+    <select id="qr-filter" onchange="renderQR()">
+      <option value="issued">Billets émis seulement</option>
+      <option value="all">Tous (200)</option>
+      <option value="pending">En attente</option>
+      <option value="scanned">Scannés</option>
+    </select>
+    <button class="btn btn-sand" onclick="window.print()">🖨️ Imprimer QR</button>
+    <span class="pg-info" id="qr-count"></span>
+  </div>
+  <div id="qr-loader">⏳ Génération en cours…</div>
+  <div class="qr-grid" id="qr-grid"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modal-title">BILLET</h3>
+    <p id="modal-sub"></p>
+    <div class="modal-qr"><div class="modal-qr-inner" id="modal-qr-c"></div></div>
+    <div class="modal-info">
+      <div class="mir"><span class="k">Événement</span><span class="v" style="font-size:11px;text-align:right">Pôle Nord Acte 2 · Jacqueville</span></div>
+      <div class="mir"><span class="k">Prix</span><span class="v" style="color:var(--sand-light)">5 000 FCFA</span></div>
+      <div class="mir"><span class="k">Statut</span><span class="v" id="modal-status">—</span></div>
+      <div class="mir"><span class="k">Émis le</span><span class="v" id="modal-issued">—</span></div>
+      <div class="mir"><span class="k">Scanné le</span><span class="v" id="modal-scanned">—</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Fermer</button>
+      <button class="btn btn-success" id="m-issue" onclick="mIssue()" style="display:none">Émettre</button>
+      <button class="btn btn-primary" id="m-scan" onclick="mScan()" style="display:none">Marquer scanné</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.10/html5-qrcode.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/qr-gen.js"></script>
+<script src="../assets/js/supabase-db.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-auth.js"></script>
+</body>
+</html>

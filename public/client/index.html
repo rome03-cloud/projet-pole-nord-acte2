@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Achetez votre billet Pôle Nord Acte 2 — Sortie de plage Jacqueville">
+<title>Pôle Nord Acte 2 — Acheter mon billet</title>
+<link rel="stylesheet" href="../assets/css/client.css">
+</head>
+<body>
+
+<!-- SCREEN HOME -->
+<div class="screen active" id="screen-home">
+  <div class="header">
+    <div class="logo">🌴 Espace Pôle Nord</div>
+      <h1>Pôle Nord Acte 2<br><span>Sortie de Plage</span></h1>
+
+  <div class="card">
+    <div class="price-badge">
+      <div style="font-size:36px">🎫</div>
+      <div>
+        <div class="price-amount">5 000 <span style="font-size:18px">FCFA</span></div>
+        <div class="price-detail"><strong>Ticket tout inclus</strong>Transport A/R + Entrée plage</div>
+      </div>
+    </div>
+
+    <div class="includes">
+      <div class="include-item"><span class="icon">🚌</span><span>Transport aller-retour assuré</span></div>
+      <div class="include-item"><span class="icon">🏖️</span><span>Accès plage de Jacqueville</span></div>
+      <div class="include-item"><span class="icon">🎟️</span><span>Numéro de billet unique et personnel</span></div>
+      <div class="include-item"><span class="icon">✅</span><span>Ticket envoyé après validation du paiement</span></div>
+    </div>
+
+    <button class="btn-pay" onclick="showScreen('screen-instructions')">
+      🎫 Acheter mon billet
+    </button>
+  </div>
+  <div class="footer">Paiement sécurisé · Ticket instantané · 200 places disponibles · Contactez l'organisation</div>
+</div>
+
+<!-- SCREEN INSTRUCTIONS -->
+<div class="screen" id="screen-instructions">
+  <div class="card" style="margin-top:24px">
+    <h2 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:14px;">📋 Comment payer ton billet</h2>
+    <ol class="steps">
+      <li><strong>Effectue un dépôt de 5 000 FCFA</strong> au numéro de l'organisateur ci-dessous :</li>
+    </ol>
+    <div class="admin-phone-box">
+      <div class="admin-phone-label">NUMÉRO ORGANISATEUR</div>
+      <div class="admin-phone-value">+225 07 79 09 88 08</div>
+      <button class="btn-copy" onclick="copyAdminPhone()">📋 Copier</button>
+    </div>
+    <ol class="steps" start="2">
+      <li><strong>Fais une capture d'écran</strong> de la confirmation du dépôt.</li>
+      <li><strong>Remplis le formulaire</strong> ci-après (moyen utilisé, ton numéro, capture).</li>
+      <li><strong>Clique sur "Payer 5 000 FCFA"</strong> pour envoyer ta demande.</li>
+      <li><strong>Attends la validation</strong> de l'admin. Tu recevras ton ticket QR dès que ton paiement est confirmé.</li>
+    </ol>
+    <div class="warn-box">⚠️ <strong>Sans validation de l'admin, aucun billet n'est émis.</strong> Ton numéro et ta capture sont vérifiés manuellement.</div>
+    <div style="font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 6px;padding:10px;border:1px dashed rgba(255,255,255,.15);border-radius:8px">
+      <strong>Politique d'annulation :</strong> en cas de report de l'événement (pluie, force majeure), une nouvelle date te sera communiquée et ton billet restera valable. En cas d'annulation totale par l'organisateur, le remboursement est intégral via ton moyen de paiement. Aucun remboursement n'est accordé pour absence du participant.
+    </div>
+    <button class="btn-pay" onclick="showScreen('screen-form')">J'ai compris, continuer →</button>
+    <button class="btn-screenshot" onclick="showScreen('screen-home')" style="margin-top:8px">← Retour</button>
+  </div>
+</div>
+
+<!-- SCREEN FORM -->
+<div class="screen" id="screen-form">
+  <div class="card" style="margin-top:24px">
+    <h2 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:14px;">💳 Confirmer mon paiement</h2>
+
+    <div class="section-title">Moyen utilisé pour le dépôt</div>
+    <div class="payment-grid">
+      <div class="pay-option opt-wave" onclick="selectPay('wave','Wave')" id="opt-wave">
+        <div class="pay-logo">🌊</div><div class="pay-name">WAVE</div><div class="pay-sub">Côte d'Ivoire</div>
+      </div>
+      <div class="pay-option opt-orange" onclick="selectPay('orange','Orange Money')" id="opt-orange">
+        <div class="pay-logo">🟠</div><div class="pay-name">ORANGE MONEY</div><div class="pay-sub">Côte d'Ivoire</div>
+      </div>
+      <div class="pay-option opt-mtn" onclick="selectPay('mtn','MTN MoMo')" id="opt-mtn">
+        <div class="pay-logo">🟡</div><div class="pay-name">MTN MoMo</div><div class="pay-sub">Côte d'Ivoire</div>
+      </div>
+      <div class="pay-option opt-moov" onclick="selectPay('moov','Moov Money')" id="opt-moov">
+        <div class="pay-logo">🟢</div><div class="pay-name">MOOV MONEY</div><div class="pay-sub">Côte d'Ivoire</div>
+      </div>
+    </div>
+
+    <div class="phone-wrap visible" style="margin-top:18px">
+      <label class="phone-label">Ton numéro de téléphone (d'où tu as envoyé le dépôt)</label>
+      <div class="phone-input-row">
+        <div class="phone-prefix">+225</div>
+        <input class="phone-input" type="tel" id="phone-input" placeholder="07 00 00 00 00" maxlength="14" oninput="checkReady()">
+      </div>
+    </div>
+
+    <div class="phone-wrap visible">
+      <label class="phone-label">Capture d'écran de la confirmation du dépôt *</label>
+      <label class="upload-box" id="upload-box">
+        <input type="file" id="proof-input" accept="image/*" onchange="handleProof(this)" hidden>
+        <div id="upload-empty">
+          <div style="font-size:32px">📸</div>
+          <div style="font-size:13px;margin-top:6px">Cliquer pour choisir une image</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">JPG, PNG · max 5 Mo</div>
+        </div>
+        <img id="upload-preview" alt="" style="display:none;max-width:100%;border-radius:8px">
+      </label>
+    </div>
+
+    <button class="btn-pay" id="btn-pay" disabled onclick="submitPayment()">
+      💳 Payer 5 000 FCFA
+    </button>
+    <button class="btn-screenshot" onclick="showScreen('screen-instructions')" style="margin-top:8px">← Retour</button>
+  </div>
+</div>
+
+<!-- SCREEN PROCESSING -->
+<div class="screen" id="screen-processing">
+  <div class="card" style="margin-top:40px">
+    <div class="processing-anim">
+      <div class="spin"></div>
+      <div class="processing-title" id="proc-title">Envoi de ta demande…</div>
+      <div class="processing-sub" id="proc-sub">Patiente quelques secondes</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN WAITING -->
+<div class="screen" id="screen-waiting">
+  <div class="card" style="margin-top:24px">
+    <div class="ticket-success">
+      <div class="success-icon">⏳</div>
+      <div class="success-title" style="color:var(--gold)">Demande envoyée !</div>
+      <div class="success-sub">L'admin vérifie ton paiement. Reste sur cette page, ton ticket va apparaître ici dès qu'il est validé.</div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-event">🌴 Pôle Nord Acte 2 · Jacqueville</div>
+      <div class="ticket-num-label">Ta réservation</div>
+      <div class="ticket-num" id="wait-code">—</div>
+      <hr class="ticket-divider">
+      <div class="ticket-details">
+        <div class="ticket-detail"><div class="k">Statut</div><div class="v" style="color:var(--gold)" id="wait-status">⏳ En attente de validation</div></div>
+        <div class="ticket-detail"><div class="k">Téléphone</div><div class="v" id="wait-ref">—</div></div>
+      </div>
+      <div class="spin" style="margin:20px auto 0"></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin-top:8px">
+      ⚠️ Ne ferme pas cette page. En cas de problème, contacte l'organisateur au <strong>+225 07 79 09 88 08</strong>.
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin-top:6px">
+      ⏱ Validation généralement sous <strong>30 minutes</strong> aux heures actives.
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN TICKET -->
+<div class="screen" id="screen-ticket">
+  <div class="card" style="margin-top:24px">
+    <div class="ticket-success">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Paiement confirmé !</div>
+      <div class="success-sub">Voici ton billet officiel · Fais une capture d'écran</div>
+    </div>
+
+    <div class="ticket-card">
+      <div class="ticket-event">🌴 Fête Pôle Nord Acte 2 · Jacqueville</div>
+      <div class="ticket-num-label">Ton numéro de billet</div>
+      <div class="ticket-num" id="tkt-num">PNACT2-0042</div>
+      <hr class="ticket-divider">
+      <div class="ticket-details">
+        <div class="ticket-detail"><div class="k">Prix payé</div><div class="v" style="color:var(--gold)">5 000 FCFA</div></div>
+        <div class="ticket-detail"><div class="k">Paiement</div><div class="v" id="tkt-pay">Wave</div></div>
+        <div class="ticket-detail"><div class="k">Téléphone</div><div class="v" id="tkt-phone">—</div></div>
+        <div class="ticket-detail"><div class="k">Date</div><div class="v" id="tkt-date">—</div></div>
+      </div>
+      <div class="ticket-qr">
+        <div class="ticket-qr-box" id="ticket-qr-display"></div>
+        <div class="ticket-qr-label">PRÉSENTE CE QR CODE À L'ENTRÉE</div>
+      </div>
+    </div>
+
+    <button class="btn-screenshot" onclick="alert('📸 Fais une capture d\'écran de cette page pour garder ton billet !')">
+      📸 Sauvegarder mon billet (capture d'écran)
+    </button>
+    <div style="margin-top:12px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6">
+      ⚠️ Ce billet est personnel et unique. Il sera scanné à l'entrée.<br>
+      Bonne fête à l'Espace Pôle Nord ! 🌴
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/supabase-db.js"></script>
+<script src="../assets/js/qr-gen.js"></script>
+<script src="../assets/js/client.js"></script>
+</body>
+</html>

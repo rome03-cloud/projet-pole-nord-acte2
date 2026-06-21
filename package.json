@@ -1,0 +1,7 @@
+{
+  "name": "pn-projet-ticket",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve public -l 3000"
+  }
+}

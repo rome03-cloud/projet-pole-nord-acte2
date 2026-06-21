@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pôle Nord Acte 2 — Portail d'administration et billetterie">
+  <title>Pôle Nord Acte 2 — Portail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --text-muted: #8f9cae;
+      --primary: #10b981; /* Emerald green */
+      --secondary: #f59e0b; /* Amber gold */
+      --glow-p: rgba(16, 185, 129, 0.15);
+      --glow-s: rgba(245, 158, 11, 0.15);
+      --font-outfit: 'Outfit', sans-serif;
+      --font-syne: 'Syne', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+      color: var(--text);
+      font-family: var(--font-outfit);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+    }
+
+    header {
+      margin-bottom: 48px;
+      animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    h1 {
+      font-family: var(--font-syne);
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 40%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(16px, 2.5vw, 19px);
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      width: 100%;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      transition: all 0.4s ease;
+    }
+
+    .card-client::before {
+      background: linear-gradient(90deg, #10b981, #059669);
+      opacity: 0.5;
+    }
+
+    .card-admin::before {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      opacity: 0.5;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-client:hover {
+      box-shadow: 0 20px 40px var(--glow-p);
+    }
+
+    .card-client:hover::before {
+      opacity: 1;
+    }
+
+    .card-admin:hover {
+      box-shadow: 0 20px 40px var(--glow-s);
+    }
+
+    .card-admin:hover::before {
+      opacity: 1;
+    }
+
+    .icon-wrapper {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 38px;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .icon-wrapper {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    h2 {
+      font-family: var(--font-syne);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      flex-grow: 1;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-family: var(--font-outfit);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: #059669;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary);
+      color: #0b0f19;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+
+    footer {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 13px;
+      animation: fadeIn 1s ease 0.4s both;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌴 Pôle Nord Acte 2</h1>
+      <div class="subtitle">Portail officiel de la sortie de plage Jacqueville. Choisissez un espace pour continuer.</div>
+    </header>
+
+    <div class="portal-grid">
+      <!-- CLIENT CARD -->
+      <div class="card card-client">
+        <div class="icon-wrapper">🎫</div>
+        <h2>Espace Client</h2>
+        <p>Achetez vos tickets tout inclus (Transport A/R + Accès plage) pour 5 000 FCFA et recevez votre billet QR Code sécurisé.</p>
+        <a href="public/client/index.html" class="btn btn-primary">Acheter mon billet</a>
+      </div>
+
+      <!-- ADMIN CARD -->
+      <div class="card card-admin">
+        <div class="icon-wrapper">🔒</div>
+        <h2>Administration</h2>
+        <p>Espace réservé à l'organisateur. Validez les reçus de transferts d'argent, gérez la billetterie et scannez les billets à l'entrée.</p>
+        <a href="public/admin/index.html" class="btn btn-secondary">Accéder au Dashboard</a>
+      </div>
+    </div>
+
+    <footer>
+      Pôle Nord Acte 2 · Jacqueville · Billetterie sécurisée Postgres & Lovable
+    </footer>
+  </div>
+</body>
+</html>
